@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Food App</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+<h1>🍽️ Food Menu</h1>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="food : ${foods}">
+        <td th:text="${food.name}"></td>
+        <td th:text="${food.price}"></td>
+        <td>
+            <a th:href="@{/delete/{id}(id=${food.id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<h2>Add Food</h2>
+<form action="/add" method="post">
+    <input type="text" name="name" placeholder="Food name" required>
+    <input type="number" name="price" placeholder="Price" required>
+    <button type="submit">Add</button>
+</form>
+
+</body>
+</html>
